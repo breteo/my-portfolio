@@ -1,34 +1,13 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
-const cardShadow = "[box-shadow:#0B12200F_0px_0px_0px_1px_inset,#0B122059_0px_30px_60px_-24px]";
 const controlShadow = "[box-shadow:#0B12200F_0px_0px_0px_1px_inset,#0B12204D_0px_20px_40px_-20px]";
 
-function BrowserArt() {
+// Self-hosted copies of the product logos: the live products are being sunset.
+function LogoArt({ src, width, height }: { src: string; width: number; height: number }) {
   return (
-    <div className={`absolute top-[70px] right-[-23px] left-[40px] flex h-[320px] flex-col overflow-clip rounded-tl-[16px] bg-white ${cardShadow}`}>
-      <div className="flex h-[32px] shrink-0 items-center gap-[6px] bg-[#F7F9FB] px-[14px] [box-shadow:#0B12200F_0px_-1px_0px_inset]">
-        <div className="size-[8px] rounded-full bg-[#D9DEE5]" />
-        <div className="size-[8px] rounded-full bg-[#D9DEE5]" />
-        <div className="size-[8px] rounded-full bg-[#D9DEE5]" />
-      </div>
-      <div className="flex grow gap-[12px] p-[16px]">
-        <div className="w-[72px] shrink-0 rounded-[10px] bg-[#F1F4F7]" />
-        <div className="flex grow flex-col gap-[10px]">
-          <div className="h-[70px] shrink-0 rounded-[10px] bg-[#EEF1F5]" />
-          <div className="grow rounded-[10px] bg-[#F1F4F7]" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PhoneArt() {
-  return (
-    <div className={`absolute top-[76px] left-1/2 flex h-[320px] w-[220px] -translate-x-1/2 flex-col gap-[10px] rounded-t-[34px] bg-white px-[14px] py-[18px] ${cardShadow}`}>
-      <div className="h-[28px] w-[96px] rounded-[14px] rounded-bl-[4px] bg-[#EEF1F5]" />
-      <div className="h-[44px] w-[150px] self-end rounded-[14px] rounded-br-[4px] bg-[#0B1220]" />
-      <div className="h-[28px] w-[120px] rounded-[14px] rounded-bl-[4px] bg-[#EEF1F5]" />
-      <div className="h-[60px] w-[160px] self-end rounded-[14px] rounded-br-[4px] bg-[#0B1220]" />
+    <div className="flex h-full w-full items-center justify-center">
+      <Image src={src} alt="" width={width} height={height} />
     </div>
   );
 }
@@ -67,7 +46,7 @@ const projects: {
     meta: "Frontend engineer · 2025—26",
     background:
       "bg-[linear-gradient(180deg,oklab(94.4%_-0.002_-0.008)_0%,oklab(91.7%_-0.003_-0.011)_100%)]",
-    art: <BrowserArt />,
+    art: <LogoArt src="/ProjectImages/anything-logo.svg" width={192} height={50} />,
   },
   {
     title: "Skydive",
@@ -76,7 +55,7 @@ const projects: {
     meta: "Software engineer · 2026",
     background:
       "bg-[linear-gradient(180deg,oklab(93.6%_-0.002_-0.009)_0%,oklab(91.1%_-0.003_-0.012)_100%)]",
-    art: <PhoneArt />,
+    art: <LogoArt src="/ProjectImages/skydive-logo.svg" width={128} height={128} />,
   },
   {
     title: "Craft",
